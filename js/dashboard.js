@@ -14,6 +14,7 @@ const Dashboard = (() => {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
+  const frameNo = (i) => String(i + 1).padStart(2, '0');
 
   let editingId = null;   // null = new project
   let gallery = [];       // [{ src, alt }]
@@ -25,17 +26,21 @@ const Dashboard = (() => {
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove('show'), 3000);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2800);
   };
 
-  const openModal = (id) => {
+  const lockScroll = () => {
+    document.body.style.overflow = document.querySelector('.layer.open') ? 'hidden' : '';
+  };
+
+  const openLayer = (id) => {
     $(id).classList.add('open');
-    document.body.style.overflow = 'hidden';
+    lockScroll();
   };
 
-  const closeModal = (id) => {
+  const closeLayer = (id) => {
     $(id).classList.remove('open');
-    if (!document.querySelector('.admin-modal.open')) document.body.style.overflow = '';
+    lockScroll();
   };
 
   const sha256 = async (text) => {
@@ -59,7 +64,7 @@ const Dashboard = (() => {
     try { return sessionStorage.getItem(AUTH_KEY) === '1'; } catch (_) { return false; }
   };
 
-  // ── Project list ──
+  // ── Contact sheet ──
   const render = () => {
     const projects = PortfolioStore.getAll();
     const imageTotal = projects.reduce((n, p) => n + (p.images || []).length, 0);
@@ -68,53 +73,36 @@ const Dashboard = (() => {
 
     const list = $('adminList');
     if (!projects.length) {
-      list.innerHTML = '<div class="item-empty">لا توجد مشاريع بعد. اضغط "إضافة مشروع".</div>';
+      list.innerHTML = '<li class="empty">لا توجد مشاريع بعد. ابدأ بمشروع جديد.</li>';
       return;
     }
 
     list.innerHTML = projects.map((p, i) => {
-      const badges = (p.categories || []).map((id) => {
+      const cats = (p.categories || []).map((id) => {
         const meta = PortfolioStore.CATEGORIES.find((c) => c.id === id);
-        return `<span class="item-cat-badge">${esc(meta ? meta.labelAr : id)}</span>`;
-      }).join('');
+        return meta ? meta.labelAr : id;
+      }).join('، ');
       const count = (p.images || []).length;
       return `
-        <article class="admin-item" data-item-id="${esc(p.id)}">
-          <div class="item-order-col">
-            <button type="button" class="order-btn" data-move="-1" data-id="${esc(p.id)}" title="تحريك للأعلى" aria-label="تحريك للأعلى" ${i === 0 ? 'disabled' : ''}>
-              <span class="icon">keyboard_arrow_up</span>
-            </button>
-            <span class="item-order-num">#${i + 1}</span>
-            <button type="button" class="order-btn" data-move="1" data-id="${esc(p.id)}" title="تحريك للأسفل" aria-label="تحريك للأسفل" ${i === projects.length - 1 ? 'disabled' : ''}>
-              <span class="icon">keyboard_arrow_down</span>
-            </button>
+        <li class="frame">
+          <div class="film">
+            <img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" />
+            <span class="no">${frameNo(i)}</span>
           </div>
-
-          <img src="${esc(p.cover)}" alt="${esc(p.title)}" class="item-thumb" loading="lazy" />
-
-          <div class="item-body">
-            <div class="item-title-row">
-              <h3 class="item-title" dir="auto">${esc(p.title)}</h3>
-              ${badges}
-            </div>
-            <p class="item-desc" dir="auto">${esc(p.description)}</p>
-            <div class="item-meta">
-              <span><span class="icon">photo_library</span> ${count} صور</span>
-              ${p.link ? '<span><span class="icon">link</span> رابط مرفق</span>' : ''}
+          <div class="cap">
+            <h3 dir="auto">${esc(p.title)}</h3>
+            <div class="meta">${count} صور${cats ? ' · ' + esc(cats) : ''}</div>
+            <div class="row">
+              <button class="txt" type="button" data-edit="${esc(p.id)}">تعديل</button>
+              <span class="spacer"></span>
+              <span class="move">
+                <button class="txt" type="button" data-move="-1" data-id="${esc(p.id)}" ${i === 0 ? 'disabled' : ''} aria-label="تقديم المشروع">↑</button>
+                <button class="txt" type="button" data-move="1" data-id="${esc(p.id)}" ${i === projects.length - 1 ? 'disabled' : ''} aria-label="تأخير المشروع">↓</button>
+              </span>
+              <button class="txt danger" type="button" data-delete="${esc(p.id)}">حذف</button>
             </div>
           </div>
-
-          <div class="item-actions">
-            <button type="button" class="btn btn-tonal" data-edit="${esc(p.id)}">
-              <span class="icon">edit</span>
-              <span>تعديل الصور</span>
-            </button>
-            <button type="button" class="btn btn-danger-tonal" data-delete="${esc(p.id)}">
-              <span class="icon">delete</span>
-              <span>حذف</span>
-            </button>
-          </div>
-        </article>`;
+        </li>`;
     }).join('');
   };
 
@@ -125,8 +113,7 @@ const Dashboard = (() => {
       return `
         <label class="cat-check-pill${checked ? ' checked' : ''}">
           <input type="checkbox" value="${esc(c.id)}" ${checked ? 'checked' : ''} />
-          <span class="icon" style="font-size:1rem;">${checked ? 'check_circle' : 'radio_button_unchecked'}</span>
-          <span>${esc(c.labelAr)} (${esc(c.label)})</span>
+          ${esc(c.labelAr)}
         </label>`;
     }).join('');
   };
@@ -134,30 +121,30 @@ const Dashboard = (() => {
   const renderGallery = () => {
     const box = $('gallery');
     if (!gallery.length) {
-      box.innerHTML = '<p style="color:var(--md-sys-on-surface-variant); font-size:.875rem;">لا توجد صور بعد. ارفع صورة أو أضف مساراً.</p>';
+      box.innerHTML = '<p class="hint" style="grid-column:1/-1;">لا توجد صور بعد.</p>';
       return;
     }
     box.innerHTML = gallery.map((im, i) => {
       const isCover = im.src === cover;
       return `
-        <div class="gallery-edit-item" style="${isCover ? 'outline:2px solid var(--md-sys-primary);' : ''}">
+        <figure class="gallery-edit-item${isCover ? ' is-cover' : ''}" style="margin:0;">
           <img src="${esc(im.src)}" alt="${esc(im.alt || '')}" />
-          <div class="gallery-tools">
+          <figcaption class="gallery-tools">
             ${isCover
-              ? '<span class="cover-badge">الغلاف</span>'
-              : `<button type="button" class="btn btn-tonal" data-g="cover" data-i="${i}">تعيين كغلاف</button>`}
-            <button type="button" class="btn btn-tonal" data-g="left" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="تحريك لليسار">◀</button>
-            <button type="button" class="btn btn-tonal" data-g="right" data-i="${i}" ${i === gallery.length - 1 ? 'disabled' : ''} title="تحريك لليمين">▶</button>
-            <button type="button" class="btn btn-danger-tonal" data-g="remove" data-i="${i}">حذف</button>
-          </div>
-        </div>`;
+              ? '<span class="cover-tag">الغلاف</span>'
+              : `<button class="txt" type="button" data-g="cover" data-i="${i}">اجعله الغلاف</button>`}
+            <button class="txt" type="button" data-g="left" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="تحريك لليسار">◀</button>
+            <button class="txt" type="button" data-g="right" data-i="${i}" ${i === gallery.length - 1 ? 'disabled' : ''} aria-label="تحريك لليمين">▶</button>
+            <button class="txt danger" type="button" data-g="remove" data-i="${i}">حذف</button>
+          </figcaption>
+        </figure>`;
     }).join('');
   };
 
   const openEditor = (id = null) => {
     editingId = id;
     const p = id ? PortfolioStore.getById(id) : null;
-    $('projectModalTitle').textContent = p ? 'تعديل المشروع' : 'إضافة مشروع جديد';
+    $('projectModalTitle').textContent = p ? 'تعديل المشروع' : 'مشروع جديد';
     $('fTitle').value = p ? p.title : '';
     $('fEyebrow').value = p ? p.eyebrow : '';
     $('fDesc').value = p ? p.description : '';
@@ -169,7 +156,7 @@ const Dashboard = (() => {
     gallery = p ? (p.images || []).map((im) => ({ ...im })) : [];
     cover = p ? p.cover : (gallery[0] ? gallery[0].src : '');
     renderGallery();
-    openModal('projectModal');
+    openLayer('projectModal');
   };
 
   const addImage = (src) => {
@@ -210,39 +197,36 @@ const Dashboard = (() => {
     const res = editingId ? PortfolioStore.update(editingId, payload) : PortfolioStore.create(payload);
     if (!res.ok) return (errEl.textContent = res.error || 'تعذّر الحفظ.');
 
-    closeModal('projectModal');
+    closeLayer('projectModal');
     render();
-    toast(editingId ? 'تم تحديث المشروع.' : 'تمت إضافة المشروع.');
+    toast(editingId ? 'تم حفظ التعديلات.' : 'تمت إضافة المشروع.');
   };
 
   // ── Wiring ──
   const wire = () => {
-    // Login
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const errEl = $('loginError');
       try {
         const ok = (await sha256($('loginPassword').value)) === PASS_HASH;
         if (!ok) {
-          errEl.textContent = 'كلمة المرور غير صحيحة. حاول مرة أخرى.';
-          errEl.classList.add('show');
+          errEl.textContent = 'كلمة المرور غير صحيحة.';
           return;
         }
         try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (_) {}
-        errEl.classList.remove('show');
+        errEl.textContent = '';
         $('loginPassword').value = '';
         showApp();
       } catch (err) {
         errEl.textContent = 'تعذّر التحقق. افتح الصفحة عبر https.';
-        errEl.classList.add('show');
       }
     });
 
     $('toggleLoginPass').addEventListener('click', () => {
       const input = $('loginPassword');
-      const show = input.type === 'password';
-      input.type = show ? 'text' : 'password';
-      $('toggleLoginPass').querySelector('.icon').textContent = show ? 'visibility_off' : 'visibility';
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      $('toggleLoginPass').textContent = reveal ? 'إخفاء' : 'إظهار';
     });
 
     $('btnLogout').addEventListener('click', () => {
@@ -250,7 +234,6 @@ const Dashboard = (() => {
       showLogin();
     });
 
-    // Projects
     $('btnNew').addEventListener('click', () => openEditor(null));
 
     $('adminList').addEventListener('click', (e) => {
@@ -309,21 +292,18 @@ const Dashboard = (() => {
 
     // Category pills
     $('fCats').addEventListener('change', (e) => {
-      const input = e.target;
-      const pill = input.closest('.cat-check-pill');
-      if (!pill) return;
-      pill.classList.toggle('checked', input.checked);
-      pill.querySelector('.icon').textContent = input.checked ? 'check_circle' : 'radio_button_unchecked';
+      const pill = e.target.closest('.cat-check-pill');
+      if (pill) pill.classList.toggle('checked', e.target.checked);
     });
 
     $('btnSave').addEventListener('click', saveProject);
 
     // Close buttons, backdrop and Escape
     document.querySelectorAll('[data-close-modal]').forEach((el) => {
-      el.addEventListener('click', () => closeModal(el.dataset.closeModal));
+      el.addEventListener('click', () => closeLayer(el.dataset.closeModal));
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') document.querySelectorAll('.admin-modal.open').forEach((m) => closeModal(m.id));
+      if (e.key === 'Escape') document.querySelectorAll('.layer.open').forEach((m) => closeLayer(m.id));
     });
 
     // Refresh after a successful GitHub publish
