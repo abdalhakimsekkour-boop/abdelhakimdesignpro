@@ -1,188 +1,308 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة البورتفوليو</title>
+  <title>لوحة إدارة البورتفوليو</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <!-- Fonts (same as the site) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" />
+
+  <!-- Site styles + admin styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+
   <style>
-    :root { --bg:#f5f6f8; --card:#fff; --text:#1d1f24; --muted:#6b7280; --line:#e2e5ea; --accent:#2563eb; --danger:#dc2626; --radius:12px; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: Tahoma, 'Segoe UI', Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    button, input, textarea { font: inherit; }
-    .btn { border:1px solid var(--line); background:#fff; color:var(--text); padding:8px 14px; border-radius:8px; cursor:pointer; }
-    .btn:hover { background:#f0f2f5; }
-    .btn:disabled { opacity:.5; cursor:not-allowed; }
-    .btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .btn-primary:hover { background:#1d4ed8; }
-    .btn-danger { color:var(--danger); }
-    .btn-small { padding:4px 10px; font-size:.875rem; }
-    .input { width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-    textarea.input { min-height:90px; resize:vertical; }
-    .label { display:block; font-weight:600; margin:14px 0 6px; }
-    .hint { font-size:.8rem; color:var(--muted); }
-    .err { color:var(--danger); min-height:1.2em; font-size:.9rem; margin:8px 0 0; }
-    .hidden { display:none !important; }
-
-    /* Login */
-    #login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px; }
-    .login-card { width:min(380px,100%); background:var(--card); border-radius:var(--radius); padding:28px; box-shadow:0 8px 30px rgba(0,0,0,.08); }
-    .login-card h1 { font-size:1.25rem; margin:0 0 16px; }
-
-    /* Header */
-    header { background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
-    .bar { max-width:1100px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:space-between; }
-    .bar h1 { font-size:1.1rem; margin:0; }
-    .bar .actions { display:flex; gap:8px; flex-wrap:wrap; }
-    main { max-width:1100px; margin:0 auto; padding:20px 16px 60px; }
-    .toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap; }
-    .count { color:var(--muted); }
-
-    /* Project cards */
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
-    .thumb { width:100%; aspect-ratio:3/4; object-fit:cover; background:#e5e7eb; }
-    .card .body { padding:12px; display:flex; flex-direction:column; gap:6px; flex:1; }
-    .card h3 { margin:0; font-size:1rem; }
-    .card .meta { font-size:.85rem; color:var(--muted); }
-    .card .row { display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:8px; }
-
-    /* Modal */
-    .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-start; justify-content:center; padding:24px 12px; overflow:auto; z-index:50; }
-    .modal.open { display:flex; }
-    .modal-panel { background:var(--card); border-radius:var(--radius); width:min(720px,100%); padding:20px; }
-    .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
-    .modal-head h2 { font-size:1.15rem; margin:0; }
-    .modal-foot { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; flex-wrap:wrap; }
-    .checks { display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
-    .checks label { display:flex; gap:6px; align-items:center; font-size:.95rem; }
-
-    /* Gallery editor */
-    .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-top:8px; }
-    .gitem { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#fafafa; display:flex; flex-direction:column; }
-    .gitem img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
-    .gitem.is-cover { border:2px solid var(--accent); }
-    .gitem .tools { display:flex; flex-wrap:wrap; gap:4px; padding:6px; justify-content:center; }
-    .badge { font-size:.7rem; background:var(--accent); color:#fff; padding:1px 6px; border-radius:6px; }
-    .addrow { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-    .addrow .input { flex:1; min-width:180px; }
-
-    /* Toast */
-    #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 18px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:99; }
-    #toast.show { opacity:1; }
+    .icon {
+      font-family: 'Material Symbols Rounded';
+      font-size: 1.25em;
+      line-height: 1;
+      vertical-align: middle;
+      font-weight: 400;
+      font-style: normal;
+      display: inline-block;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+    body { font-family: 'Cairo', 'Inter', sans-serif; }
+    .hidden { display: none !important; }
+    .gallery-tools { display:flex; gap:4px; justify-content:center; flex-wrap:wrap; padding:6px; }
+    .gallery-tools .btn { padding:4px 8px; font-size:.75rem; }
+    .cover-badge { font-size:.7rem; background:var(--md-sys-primary); color:var(--md-sys-on-primary); padding:2px 8px; border-radius:999px; }
+    .item-empty { padding:var(--sp-5); text-align:center; color:var(--md-sys-on-surface-variant); }
+    #githubCompareLink[hidden] { display:none; }
   </style>
 </head>
-<body>
+<body class="admin-body">
 
-<!-- ═══ Login ═══ -->
-<section id="login">
-  <form class="login-card" id="loginForm" novalidate>
-    <h1>لوحة البورتفوليو</h1>
-    <label class="label" for="pw">كلمة المرور</label>
-    <input class="input" id="pw" type="password" autocomplete="current-password" dir="ltr" required />
-    <p class="err" id="loginErr" role="alert"></p>
-    <button class="btn btn-primary" type="submit" style="width:100%; margin-top:6px;">دخول</button>
-  </form>
-</section>
+<!-- ═══════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════ -->
+<main class="auth-screen" id="authScreen">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-bg-fade"></div>
+  </div>
 
-<!-- ═══ Dashboard ═══ -->
-<div id="app" class="hidden">
-  <header>
-    <div class="bar">
-      <h1>لوحة البورتفوليو</h1>
-      <div class="actions">
-        <a class="btn" href="index.html#portfolio" target="_blank" rel="noopener">معاينة الموقع</a>
-        <button class="btn" id="btnGithubOpen" type="button">نشر إلى GitHub</button>
-        <button class="btn btn-primary" id="btnNew" type="button">+ مشروع جديد</button>
-        <button class="btn" id="btnLogout" type="button">خروج</button>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="assets/images/logo.png" alt="Abdelhakim Logo" />
+      <div>
+        <div style="font-weight:700; font-size:1rem;">Abdelhakim.</div>
+        <div style="font-size:0.75rem; color:var(--md-sys-on-surface-variant);">Portfolio Admin</div>
+      </div>
+    </div>
+
+    <h1 class="auth-title">تسجيل الدخول للإدارة</h1>
+    <p class="auth-sub">أدخل كلمة المرور لإدارة مشاريع البورتفوليو وإضافة أو تعديل الأعمال.</p>
+
+    <form id="loginForm" novalidate style="display:flex; flex-direction:column; gap:var(--sp-4);">
+      <div class="form-group">
+        <label for="loginPassword" class="form-label">كلمة المرور</label>
+        <div class="input-with-icon">
+          <input type="password" id="loginPassword" class="form-input" placeholder="أدخل كلمة المرور" autocomplete="current-password" required />
+          <button type="button" class="input-toggle-btn" id="toggleLoginPass" aria-label="إظهار أو إخفاء كلمة المرور">
+            <span class="icon">visibility</span>
+          </button>
+        </div>
+        <span class="form-error" id="loginError" role="alert"></span>
+      </div>
+
+      <button type="submit" class="btn btn-filled btn-lg" style="width:100%; justify-content:center;">
+        <span class="icon">lock_open</span>
+        <span>دخول إلى لوحة التحكم</span>
+      </button>
+    </form>
+
+    <div style="margin-top:var(--sp-5); display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="footer-link" style="display:inline-flex; align-items:center; gap:6px;">
+        <span class="icon">arrow_forward</span> العودة للموقع
+      </a>
+      <button type="button" class="theme-btn" id="authThemeBtn" aria-label="تبديل المظهر">
+        <span class="icon" id="authThemeIcon">light_mode</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════════════════
+     DASHBOARD APP
+═══════════════════════════════════ -->
+<div id="dashboardApp" hidden>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <img src="assets/images/logo.png" alt="Abdelhakim Logo" />
+        <div>
+          <div class="admin-brand-title">لوحة إدارة البورتفوليو</div>
+          <div class="admin-brand-sub">إدارة المشاريع وصور المعرض</div>
+        </div>
+      </div>
+
+      <div class="admin-header-actions">
+        <button type="button" class="btn btn-filled" id="btnNew">
+          <span class="icon">add</span>
+          <span>إضافة مشروع</span>
+        </button>
+
+        <a href="index.html#portfolio" target="_blank" rel="noopener" class="btn btn-outlined">
+          <span class="icon">open_in_new</span>
+          <span>معاينة الموقع</span>
+        </a>
+
+        <button type="button" class="btn btn-tonal" id="btnGithubOpen">
+          <span class="icon">cloud_upload</span>
+          <span>نشر إلى GitHub</span>
+        </button>
+
+        <button type="button" class="theme-btn" id="adminThemeBtn" aria-label="تبديل المظهر">
+          <span class="icon" id="adminThemeIcon">light_mode</span>
+        </button>
+
+        <button type="button" class="btn btn-icon btn-danger-tonal" id="btnLogout" title="تسجيل الخروج" aria-label="تسجيل الخروج">
+          <span class="icon">logout</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="toolbar">
-      <span class="count" id="count"></span>
-      <span class="hint">التعديلات تُحفظ في متصفحك أولاً، ثم تُنشر إلى GitHub بزر "نشر إلى GitHub".</span>
-    </div>
-    <div class="grid" id="list"></div>
+  <main class="admin-main">
+    <section class="stats-grid" style="padding:0;" aria-label="إحصائيات المشاريع">
+      <div class="stat-card">
+        <div class="stat-label">إجمالي المشاريع</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">إجمالي الصور</div>
+        <div class="stat-value" id="statImages">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">حالة الحفظ</div>
+        <div class="stat-value" id="statSaved" style="font-size:1rem; font-family:inherit; font-weight:700; margin-top:4px;">محفوظ في المتصفح</div>
+      </div>
+    </section>
+
+    <div class="admin-list" id="adminList" style="margin-top:var(--sp-5);"></div>
   </main>
 </div>
 
-<!-- ═══ Project editor ═══ -->
-<div class="modal" id="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
-  <div class="modal-panel">
-    <div class="modal-head">
-      <h2 id="editorTitle">مشروع جديد</h2>
-      <button class="btn btn-small" type="button" data-close="editor">إغلاق</button>
+<!-- ═══════════════════════════════════
+     ADD / EDIT PROJECT MODAL
+═══════════════════════════════════ -->
+<div class="admin-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+  <div class="admin-modal-scrim" data-close-modal="projectModal"></div>
+  <div class="admin-modal-panel">
+    <div class="admin-modal-head">
+      <h2 class="admin-modal-title" id="projectModalTitle">إضافة مشروع جديد</h2>
+      <button type="button" class="lightbox-close" data-close-modal="projectModal" aria-label="إغلاق">
+        <span class="icon">close</span>
+      </button>
     </div>
 
-    <label class="label" for="fTitle">عنوان المشروع</label>
-    <input class="input" id="fTitle" type="text" />
+    <form id="projectForm" class="admin-modal-body" novalidate>
+      <div class="form-group">
+        <label for="fTitle" class="form-label">عنوان المشروع</label>
+        <input type="text" id="fTitle" class="form-input" dir="auto" placeholder="مثال: هوية بصرية لشركة توصيل 4GO" />
+      </div>
 
-    <label class="label" for="fEyebrow">الوسم الصغير (اختياري)</label>
-    <input class="input" id="fEyebrow" type="text" dir="auto" placeholder="مثال: Branding · Visual Identity" />
+      <div class="form-group">
+        <label class="form-label">الأقسام</label>
+        <div class="cat-checkbox-grid" id="fCats"></div>
+      </div>
 
-    <label class="label" for="fDesc">الوصف</label>
-    <textarea class="input" id="fDesc"></textarea>
+      <div class="form-group">
+        <label for="fEyebrow" class="form-label">الوسم الصغير (اختياري)</label>
+        <input type="text" id="fEyebrow" class="form-input" dir="auto" placeholder="مثال: Branding · Visual Identity" />
+      </div>
 
-    <label class="label">الأقسام</label>
-    <div class="checks" id="fCats"></div>
+      <div class="form-group">
+        <label for="fDesc" class="form-label">الوصف</label>
+        <textarea id="fDesc" class="form-input" rows="3" dir="auto" placeholder="اشرح فكرة المشروع والألوان والأدوات المستخدمة..."></textarea>
+      </div>
 
-    <label class="label" for="fLink">رابط خارجي (اختياري)</label>
-    <input class="input" id="fLink" type="url" dir="ltr" placeholder="https://..." />
+      <div class="form-group">
+        <label for="fLink" class="form-label">رابط المشروع (اختياري)</label>
+        <input type="url" id="fLink" class="form-input" dir="ltr" placeholder="https://www.behance.net/gallery/..." />
+      </div>
 
-    <label class="label">صور المشروع</label>
-    <p class="hint">اضغط "غلاف" لاختيار صورة الغلاف. استخدم ◀ ▶ لترتيب الصور. أول صورة هي الافتراضية للغلاف إن لم تختر غيرها.</p>
-    <div class="gallery" id="gallery"></div>
+      <div style="border-top:1px solid var(--md-sys-outline-variant); padding-top:var(--sp-4);">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--sp-2); margin-bottom:var(--sp-3);">
+          <span class="form-label" style="margin-bottom:0;">صور المشروع (الغلاف هو الصورة الموسومة)</span>
+          <label class="btn btn-outlined" style="cursor:pointer;">
+            <span class="icon">collections</span>
+            <span>رفع صور</span>
+            <input type="file" id="fFiles" accept="image/*" multiple hidden />
+          </label>
+        </div>
 
-    <div class="addrow">
-      <label class="btn" style="cursor:pointer;">
-        رفع صور من جهازك
-        <input type="file" id="fFiles" accept="image/*" multiple hidden />
-      </label>
-      <input class="input" id="fPath" type="text" dir="ltr" placeholder="أو مسار صورة مثل assets/projects/design_1.webp" />
-      <button class="btn" type="button" id="btnAddPath">إضافة المسار</button>
-    </div>
-    <p class="err" id="editorErr" role="alert"></p>
+        <div style="display:flex; gap:var(--sp-2); margin-bottom:var(--sp-3);">
+          <input type="text" id="fPath" class="form-input" dir="ltr" style="padding:8px 14px; font-size:0.875rem;" placeholder="أو مسار صورة مثل assets/projects/design_1.webp" />
+          <button type="button" class="btn btn-tonal" id="btnAddPath">إضافة</button>
+        </div>
 
-    <div class="modal-foot">
-      <button class="btn" type="button" data-close="editor">إلغاء</button>
-      <button class="btn btn-primary" type="button" id="btnSave">حفظ</button>
-    </div>
-  </div>
-</div>
+        <div class="gallery-edit-strip" id="gallery"></div>
+      </div>
 
-<!-- ═══ GitHub publish ═══ -->
-<div class="modal" id="githubModal" role="dialog" aria-modal="true" aria-labelledby="githubModalTitle">
-  <div class="modal-panel">
-    <div class="modal-head">
-      <h2 id="githubModalTitle">نشر إلى GitHub</h2>
-      <button class="btn btn-small" type="button" data-close="githubModal">إغلاق</button>
-    </div>
-    <form id="githubForm" novalidate>
-      <p class="hint">يُكتب النشر في فرع منفصل. الصور الجديدة تُرفع إلى <code dir="ltr">assets/projects/uploads/</code> ثم يُحدَّث <code dir="ltr">data/projects.json</code>.</p>
-      <label class="label" for="githubRepo">المستودع</label>
-      <input class="input" type="text" id="githubRepo" dir="ltr" placeholder="owner/repo" autocomplete="off" />
-      <label class="label" for="githubBranch">اسم الفرع</label>
-      <input class="input" type="text" id="githubBranch" dir="ltr" placeholder="portfolio-update" autocomplete="off" />
-      <label class="label" for="githubToken">رمز GitHub (Fine-grained token)</label>
-      <input class="input" type="password" id="githubToken" dir="ltr" placeholder="github_pat_…" autocomplete="off" />
-      <p class="hint">يُحفظ في هذه الجلسة فقط ولا يُرفع إلى المستودع.</p>
-      <p class="err" id="githubError" role="alert"></p>
-      <p id="githubStatus" role="status"></p>
-      <a id="githubCompareLink" class="btn hidden" href="#" target="_blank" rel="noopener">مراجعة الفرع على GitHub</a>
+      <span class="form-error" id="editorErr" role="alert"></span>
     </form>
-    <div class="modal-foot">
-      <button class="btn" type="button" id="btnGithubForget">مسح الرمز</button>
-      <button class="btn" type="button" data-close="githubModal">إغلاق</button>
-      <button class="btn btn-primary" type="submit" form="githubForm" id="btnGithubPublish">نشر</button>
+
+    <div class="admin-modal-foot">
+      <button type="button" class="btn btn-outlined" data-close-modal="projectModal">إلغاء</button>
+      <button type="button" class="btn btn-filled" id="btnSave">
+        <span class="icon">save</span>
+        <span>حفظ المشروع</span>
+      </button>
     </div>
   </div>
 </div>
 
-<div id="toast" role="status" aria-live="polite"></div>
+<!-- ═══════════════════════════════════
+     GITHUB PUBLISH MODAL
+═══════════════════════════════════ -->
+<div class="admin-modal admin-modal-sm" id="githubModal" role="dialog" aria-modal="true" aria-labelledby="githubModalTitle">
+  <div class="admin-modal-scrim" data-close-modal="githubModal"></div>
+  <div class="admin-modal-panel">
+    <div class="admin-modal-head">
+      <h2 class="admin-modal-title" id="githubModalTitle">نشر البورتفوليو إلى GitHub</h2>
+      <button type="button" class="lightbox-close" data-close-modal="githubModal" aria-label="إغلاق">
+        <span class="icon">close</span>
+      </button>
+    </div>
+    <form id="githubForm" class="admin-modal-body" novalidate>
+      <p style="font-size:0.875rem; color:var(--md-sys-on-surface-variant); margin:0;">
+        يُكتب النشر في فرع منفصل ولا يمس الفرع الرئيسي. الصور الجديدة تُرفع إلى <code dir="ltr">assets/projects/uploads/</code> ثم يُحدَّث <code dir="ltr">data/projects.json</code>.
+      </p>
+      <div class="form-group">
+        <label for="githubRepo" class="form-label">المستودع</label>
+        <input type="text" id="githubRepo" class="form-input" dir="ltr" placeholder="owner/repo" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="githubBranch" class="form-label">اسم الفرع</label>
+        <input type="text" id="githubBranch" class="form-input" dir="ltr" placeholder="portfolio-update" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="githubToken" class="form-label">رمز GitHub (Fine-grained token)</label>
+        <input type="password" id="githubToken" class="form-input" dir="ltr" placeholder="github_pat_…" autocomplete="off" />
+        <span style="font-size:0.75rem; color:var(--md-sys-on-surface-variant);">يُحفظ في هذه الجلسة فقط ولا يُرفع إلى المستودع.</span>
+      </div>
+      <span class="form-error" id="githubError" role="alert"></span>
+      <p id="githubStatus" role="status" style="font-size:0.875rem; margin:0;"></p>
+      <a id="githubCompareLink" class="btn btn-outlined" href="#" target="_blank" rel="noopener" hidden>
+        <span class="icon">compare_arrows</span>
+        <span>مراجعة الفرع على GitHub</span>
+      </a>
+    </form>
+    <div class="admin-modal-foot" style="justify-content:space-between;">
+      <button type="button" class="btn btn-danger-tonal" id="btnGithubForget">
+        <span class="icon">lock_reset</span>
+        <span>مسح الرمز</span>
+      </button>
+      <div style="display:flex; gap:var(--sp-3);">
+        <button type="button" class="btn btn-outlined" data-close-modal="githubModal">إغلاق</button>
+        <button type="submit" form="githubForm" class="btn btn-filled" id="btnGithubPublish">
+          <span class="icon">cloud_upload</span>
+          <span>نشر</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+<script>
+  // Theme toggle shared with the site (same storage key)
+  (function () {
+    var root = document.documentElement;
+    try { var saved = localStorage.getItem('abdelhakim-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (_) {}
+    function sync() {
+      var dark = root.getAttribute('data-theme') !== 'light';
+      document.querySelectorAll('#authThemeIcon, #adminThemeIcon').forEach(function (el) { el.textContent = dark ? 'light_mode' : 'dark_mode'; });
+    }
+    function toggle() {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('abdelhakim-theme', next); } catch (_) {}
+      sync();
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('authThemeBtn').addEventListener('click', toggle);
+      document.getElementById('adminThemeBtn').addEventListener('click', toggle);
+      sync();
+    });
+  })();
+</script>
 <script src="js/portfolio-store.js"></script>
 <script src="js/github-publish.js"></script>
 <script src="js/dashboard.js"></script>

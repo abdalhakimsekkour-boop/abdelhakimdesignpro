@@ -15,18 +15,17 @@ const Dashboard = (() => {
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
 
-  let projects = [];
   let editingId = null;   // null = new project
   let gallery = [];       // [{ src, alt }]
-  let cover = '';
+  let cover = '';         // src of the cover image
 
   // ── Helpers ──
   const toast = (msg) => {
-    const el = $('toast');
+    const el = $('adminToast');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    toast._t = setTimeout(() => el.classList.remove('show'), 3000);
   };
 
   const openModal = (id) => {
@@ -36,7 +35,7 @@ const Dashboard = (() => {
 
   const closeModal = (id) => {
     $(id).classList.remove('open');
-    if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
+    if (!document.querySelector('.admin-modal.open')) document.body.style.overflow = '';
   };
 
   const sha256 = async (text) => {
@@ -44,16 +43,16 @@ const Dashboard = (() => {
     return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
   };
 
-  // ── Login ──
+  // ── Login / session ──
   const showApp = () => {
-    $('login').classList.add('hidden');
-    $('app').classList.remove('hidden');
+    $('authScreen').hidden = true;
+    $('dashboardApp').hidden = false;
     render();
   };
 
   const showLogin = () => {
-    $('app').classList.add('hidden');
-    $('login').classList.remove('hidden');
+    $('dashboardApp').hidden = true;
+    $('authScreen').hidden = false;
   };
 
   const isAuthed = () => {
@@ -62,58 +61,103 @@ const Dashboard = (() => {
 
   // ── Project list ──
   const render = () => {
-    projects = PortfolioStore.getAll();
-    $('count').textContent = `${projects.length} مشروع`;
-    const list = $('list');
+    const projects = PortfolioStore.getAll();
+    const imageTotal = projects.reduce((n, p) => n + (p.images || []).length, 0);
+    $('statTotal').textContent = projects.length;
+    $('statImages').textContent = imageTotal;
+
+    const list = $('adminList');
     if (!projects.length) {
-      list.innerHTML = '<p class="hint">لا توجد مشاريع بعد. اضغط "+ مشروع جديد".</p>';
+      list.innerHTML = '<div class="item-empty">لا توجد مشاريع بعد. اضغط "إضافة مشروع".</div>';
       return;
     }
-    list.innerHTML = projects.map((p, i) => `
-      <article class="card">
-        <img class="thumb" src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" />
-        <div class="body">
-          <h3>${esc(p.title)}</h3>
-          <div class="meta">${(p.images || []).length} صورة · ${esc((p.categories || []).join(' · '))}</div>
-          <div class="row">
-            <button class="btn btn-small" type="button" data-act="edit" data-id="${esc(p.id)}">تعديل الصور</button>
-            <button class="btn btn-small" type="button" data-act="up" data-id="${esc(p.id)}" ${i === 0 ? 'disabled' : ''} title="تحريك لأعلى">▲</button>
-            <button class="btn btn-small" type="button" data-act="down" data-id="${esc(p.id)}" ${i === projects.length - 1 ? 'disabled' : ''} title="تحريك لأسفل">▼</button>
-            <button class="btn btn-small btn-danger" type="button" data-act="del" data-id="${esc(p.id)}">حذف</button>
+
+    list.innerHTML = projects.map((p, i) => {
+      const badges = (p.categories || []).map((id) => {
+        const meta = PortfolioStore.CATEGORIES.find((c) => c.id === id);
+        return `<span class="item-cat-badge">${esc(meta ? meta.labelAr : id)}</span>`;
+      }).join('');
+      const count = (p.images || []).length;
+      return `
+        <article class="admin-item" data-item-id="${esc(p.id)}">
+          <div class="item-order-col">
+            <button type="button" class="order-btn" data-move="-1" data-id="${esc(p.id)}" title="تحريك للأعلى" aria-label="تحريك للأعلى" ${i === 0 ? 'disabled' : ''}>
+              <span class="icon">keyboard_arrow_up</span>
+            </button>
+            <span class="item-order-num">#${i + 1}</span>
+            <button type="button" class="order-btn" data-move="1" data-id="${esc(p.id)}" title="تحريك للأسفل" aria-label="تحريك للأسفل" ${i === projects.length - 1 ? 'disabled' : ''}>
+              <span class="icon">keyboard_arrow_down</span>
+            </button>
           </div>
-        </div>
-      </article>`).join('');
+
+          <img src="${esc(p.cover)}" alt="${esc(p.title)}" class="item-thumb" loading="lazy" />
+
+          <div class="item-body">
+            <div class="item-title-row">
+              <h3 class="item-title" dir="auto">${esc(p.title)}</h3>
+              ${badges}
+            </div>
+            <p class="item-desc" dir="auto">${esc(p.description)}</p>
+            <div class="item-meta">
+              <span><span class="icon">photo_library</span> ${count} صور</span>
+              ${p.link ? '<span><span class="icon">link</span> رابط مرفق</span>' : ''}
+            </div>
+          </div>
+
+          <div class="item-actions">
+            <button type="button" class="btn btn-tonal" data-edit="${esc(p.id)}">
+              <span class="icon">edit</span>
+              <span>تعديل الصور</span>
+            </button>
+            <button type="button" class="btn btn-danger-tonal" data-delete="${esc(p.id)}">
+              <span class="icon">delete</span>
+              <span>حذف</span>
+            </button>
+          </div>
+        </article>`;
+    }).join('');
   };
 
   // ── Editor ──
+  const renderCategories = (selected) => {
+    $('fCats').innerHTML = PortfolioStore.CATEGORIES.map((c) => {
+      const checked = selected.includes(c.id);
+      return `
+        <label class="cat-check-pill${checked ? ' checked' : ''}">
+          <input type="checkbox" value="${esc(c.id)}" ${checked ? 'checked' : ''} />
+          <span class="icon" style="font-size:1rem;">${checked ? 'check_circle' : 'radio_button_unchecked'}</span>
+          <span>${esc(c.labelAr)} (${esc(c.label)})</span>
+        </label>`;
+    }).join('');
+  };
+
   const renderGallery = () => {
     const box = $('gallery');
     if (!gallery.length) {
-      box.innerHTML = '<p class="hint">لا توجد صور بعد.</p>';
+      box.innerHTML = '<p style="color:var(--md-sys-on-surface-variant); font-size:.875rem;">لا توجد صور بعد. ارفع صورة أو أضف مساراً.</p>';
       return;
     }
-    box.innerHTML = gallery.map((im, i) => `
-      <div class="gitem ${im.src === cover ? 'is-cover' : ''}">
-        <img src="${esc(im.src)}" alt="${esc(im.alt || '')}" />
-        <div class="tools">
-          ${im.src === cover ? '<span class="badge">الغلاف</span>' : `<button class="btn btn-small" type="button" data-g="cover" data-i="${i}">غلاف</button>`}
-          <button class="btn btn-small" type="button" data-g="left" data-i="${i}" ${i === 0 ? 'disabled' : ''}>◀</button>
-          <button class="btn btn-small" type="button" data-g="right" data-i="${i}" ${i === gallery.length - 1 ? 'disabled' : ''}>▶</button>
-          <button class="btn btn-small btn-danger" type="button" data-g="remove" data-i="${i}">حذف</button>
-        </div>
-      </div>`).join('');
-  };
-
-  const renderCategories = (selected) => {
-    $('fCats').innerHTML = PortfolioStore.CATEGORIES.map((c) => `
-      <label><input type="checkbox" value="${esc(c.id)}" ${selected.includes(c.id) ? 'checked' : ''} /> ${esc(c.label)}</label>
-    `).join('');
+    box.innerHTML = gallery.map((im, i) => {
+      const isCover = im.src === cover;
+      return `
+        <div class="gallery-edit-item" style="${isCover ? 'outline:2px solid var(--md-sys-primary);' : ''}">
+          <img src="${esc(im.src)}" alt="${esc(im.alt || '')}" />
+          <div class="gallery-tools">
+            ${isCover
+              ? '<span class="cover-badge">الغلاف</span>'
+              : `<button type="button" class="btn btn-tonal" data-g="cover" data-i="${i}">تعيين كغلاف</button>`}
+            <button type="button" class="btn btn-tonal" data-g="left" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="تحريك لليسار">◀</button>
+            <button type="button" class="btn btn-tonal" data-g="right" data-i="${i}" ${i === gallery.length - 1 ? 'disabled' : ''} title="تحريك لليمين">▶</button>
+            <button type="button" class="btn btn-danger-tonal" data-g="remove" data-i="${i}">حذف</button>
+          </div>
+        </div>`;
+    }).join('');
   };
 
   const openEditor = (id = null) => {
     editingId = id;
     const p = id ? PortfolioStore.getById(id) : null;
-    $('editorTitle').textContent = p ? 'تعديل المشروع' : 'مشروع جديد';
+    $('projectModalTitle').textContent = p ? 'تعديل المشروع' : 'إضافة مشروع جديد';
     $('fTitle').value = p ? p.title : '';
     $('fEyebrow').value = p ? p.eyebrow : '';
     $('fDesc').value = p ? p.description : '';
@@ -123,13 +167,12 @@ const Dashboard = (() => {
     $('editorErr').textContent = '';
     renderCategories(p ? p.categories : ['branding']);
     gallery = p ? (p.images || []).map((im) => ({ ...im })) : [];
-    cover = p ? p.cover : '';
-    if (!cover && gallery.length) cover = gallery[0].src;
+    cover = p ? p.cover : (gallery[0] ? gallery[0].src : '');
     renderGallery();
-    openModal('editor');
+    openModal('projectModal');
   };
 
-  const addImage = (src, alt) => {
+  const addImage = (src) => {
     if (!src) return;
     if (gallery.some((g) => g.src === src)) {
       toast('هذه الصورة موجودة بالفعل.');
@@ -167,28 +210,39 @@ const Dashboard = (() => {
     const res = editingId ? PortfolioStore.update(editingId, payload) : PortfolioStore.create(payload);
     if (!res.ok) return (errEl.textContent = res.error || 'تعذّر الحفظ.');
 
-    closeModal('editor');
+    closeModal('projectModal');
     render();
     toast(editingId ? 'تم تحديث المشروع.' : 'تمت إضافة المشروع.');
   };
 
   // ── Wiring ──
   const wire = () => {
+    // Login
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const errEl = $('loginError');
       try {
-        const ok = (await sha256($('pw').value)) === PASS_HASH;
+        const ok = (await sha256($('loginPassword').value)) === PASS_HASH;
         if (!ok) {
-          $('loginErr').textContent = 'كلمة المرور غير صحيحة.';
+          errEl.textContent = 'كلمة المرور غير صحيحة. حاول مرة أخرى.';
+          errEl.classList.add('show');
           return;
         }
         try { sessionStorage.setItem(AUTH_KEY, '1'); } catch (_) {}
-        $('loginErr').textContent = '';
-        $('pw').value = '';
+        errEl.classList.remove('show');
+        $('loginPassword').value = '';
         showApp();
       } catch (err) {
-        $('loginErr').textContent = 'تعذّر التحقق. افتح الصفحة عبر https.';
+        errEl.textContent = 'تعذّر التحقق. افتح الصفحة عبر https.';
+        errEl.classList.add('show');
       }
+    });
+
+    $('toggleLoginPass').addEventListener('click', () => {
+      const input = $('loginPassword');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      $('toggleLoginPass').querySelector('.icon').textContent = show ? 'visibility_off' : 'visibility';
     });
 
     $('btnLogout').addEventListener('click', () => {
@@ -196,33 +250,34 @@ const Dashboard = (() => {
       showLogin();
     });
 
+    // Projects
     $('btnNew').addEventListener('click', () => openEditor(null));
 
-    $('list').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-act]');
-      if (!btn) return;
-      const id = btn.dataset.id;
-      const act = btn.dataset.act;
-      if (act === 'edit') return openEditor(id);
-      if (act === 'up' || act === 'down') {
-        PortfolioStore.move(id, act === 'up' ? -1 : 1);
+    $('adminList').addEventListener('click', (e) => {
+      const edit = e.target.closest('[data-edit]');
+      const del = e.target.closest('[data-delete]');
+      const move = e.target.closest('[data-move]');
+      if (edit) return openEditor(edit.dataset.edit);
+      if (move) {
+        PortfolioStore.move(move.dataset.id, parseInt(move.dataset.move, 10));
         return render();
       }
-      if (act === 'del') {
-        const p = PortfolioStore.getById(id);
+      if (del) {
+        const p = PortfolioStore.getById(del.dataset.delete);
         if (!p || !confirm(`حذف المشروع "${p.title}"؟`)) return;
-        PortfolioStore.remove(id);
+        PortfolioStore.remove(p.id);
         render();
         toast('تم حذف المشروع.');
       }
     });
 
+    // Editor: images
     $('fFiles').addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []);
       for (const file of files) {
         try {
-          const img = await PortfolioStore.processGalleryImage(file);
-          addImage(img.dataUrl || img, $('fTitle').value.trim());
+          const dataUrl = await PortfolioStore.processGalleryImage(file);
+          addImage(dataUrl);
         } catch (err) {
           $('editorErr').textContent = 'تعذّر قراءة إحدى الصور.';
         }
@@ -233,7 +288,7 @@ const Dashboard = (() => {
     $('btnAddPath').addEventListener('click', () => {
       const path = $('fPath').value.trim();
       if (!path) return;
-      addImage(path, $('fTitle').value.trim());
+      addImage(path);
       $('fPath').value = '';
     });
 
@@ -244,24 +299,34 @@ const Dashboard = (() => {
       const act = btn.dataset.g;
       if (act === 'cover') cover = gallery[i].src;
       if (act === 'remove') {
-        if (gallery[i].src === cover) cover = '';
-        gallery.splice(i, 1);
-        if (!cover && gallery.length) cover = gallery[0].src;
+        const removed = gallery.splice(i, 1)[0];
+        if (removed && removed.src === cover) cover = gallery[0] ? gallery[0].src : '';
       }
       if (act === 'left' && i > 0) [gallery[i - 1], gallery[i]] = [gallery[i], gallery[i - 1]];
       if (act === 'right' && i < gallery.length - 1) [gallery[i + 1], gallery[i]] = [gallery[i], gallery[i + 1]];
       renderGallery();
     });
 
+    // Category pills
+    $('fCats').addEventListener('change', (e) => {
+      const input = e.target;
+      const pill = input.closest('.cat-check-pill');
+      if (!pill) return;
+      pill.classList.toggle('checked', input.checked);
+      pill.querySelector('.icon').textContent = input.checked ? 'check_circle' : 'radio_button_unchecked';
+    });
+
     $('btnSave').addEventListener('click', saveProject);
 
-    document.querySelectorAll('[data-close]').forEach((el) => {
-      el.addEventListener('click', () => closeModal(el.dataset.close));
+    // Close buttons, backdrop and Escape
+    document.querySelectorAll('[data-close-modal]').forEach((el) => {
+      el.addEventListener('click', () => closeModal(el.dataset.closeModal));
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach((m) => closeModal(m.id));
+      if (e.key === 'Escape') document.querySelectorAll('.admin-modal.open').forEach((m) => closeModal(m.id));
     });
 
+    // Refresh after a successful GitHub publish
     document.addEventListener('portfolio:published', render);
   };
 
