@@ -1,0 +1,123 @@
+[
+  {
+    "id": "branding_4go",
+    "title": "4GO — Delivery Brand Identity",
+    "eyebrow": "Branding · Visual Identity",
+    "categories": ["branding", "uiux"],
+    "description": "Complete visual identity for 4GO delivery service — logo mark, mobile app UI, packaging, courier gear, vehicle wrap, and brand color palette (#FF6A00, #111111, #FFE3CC).",
+    "cover": "assets/projects/branding_4go.webp",
+    "link": "",
+    "order": 1,
+    "images": [
+      { "src": "assets/projects/branding_4go.webp", "alt": "4GO — Complete Brand Identity Board" }
+    ]
+  },
+  {
+    "id": "branding_waslah",
+    "title": "Waslah Agency — Visual Identity",
+    "eyebrow": "Branding · Agency Identity",
+    "categories": ["branding"],
+    "description": "Comprehensive brand identity system for Waslah Agency (وصلة), uniting minimal geometric logo design, digital platform mockups, stationery, and brand guidelines.",
+    "cover": "assets/projects/branding_waslah.webp",
+    "link": "",
+    "order": 2,
+    "images": [
+      { "src": "assets/projects/branding_waslah.webp", "alt": "Waslah Agency — Brand Identity Showcase" },
+      { "src": "assets/images/project-waslah.webp", "alt": "Waslah Agency — Social Media Applications" }
+    ]
+  },
+  {
+    "id": "futurex",
+    "title": "FUTUREX",
+    "eyebrow": "Tech Branding · UI/UX",
+    "categories": ["branding", "uiux", "campaign"],
+    "description": "A futuristic brand identity and web design project focusing on VR and technology. Deep blue environments, 3D elements, and bold typography communicating innovation and leadership.",
+    "cover": "assets/projects/futurex_cover.webp",
+    "link": "",
+    "order": 3,
+    "images": [
+      { "src": "assets/projects/futurex_cover.webp", "alt": "FUTUREX brand cover — laptop mockup" },
+      { "src": "assets/projects/futurex_1.webp", "alt": "FUTUREX — campaign visual 1" },
+      { "src": "assets/projects/futurex_2.webp", "alt": "FUTUREX — campaign visual 2" },
+      { "src": "assets/projects/futurex_3.webp", "alt": "FUTUREX — campaign visual 3" },
+      { "src": "assets/projects/futurex_4.webp", "alt": "FUTUREX — campaign visual 4" }
+    ]
+  },
+  {
+    "id": "waslah_social",
+    "title": "Waslah — Social Campaign",
+    "eyebrow": "Social Media · Marketing",
+    "categories": ["social", "campaign"],
+    "description": "Strategic social media campaign for Waslah Agency highlighting creative design and digital marketing services with high-impact editorial compositions.",
+    "cover": "assets/images/project-waslah.webp",
+    "link": "",
+    "order": 4,
+    "images": [
+      { "src": "assets/images/project-waslah.webp", "alt": "Waslah — Social Media Grid Showcase" },
+      { "src": "assets/projects/branding_waslah.webp", "alt": "Waslah — Brand Identity System" }
+    ]
+  },
+  {
+    "id": "payment_fintech",
+    "title": "Fintech E-Payment Campaign",
+    "eyebrow": "UI/UX · Social Campaign",
+    "categories": ["social", "uiux", "campaign"],
+    "description": "Digital payment card & mobile wallet campaign featuring sleek 3D ribbons, app interface showcases, and conversion-focused Arabic social visuals.",
+    "cover": "assets/images/project-payment.webp",
+    "link": "",
+    "order": 5,
+    "images": [
+      { "src": "assets/images/project-payment.webp", "alt": "Fintech E-Payment — Campaign Visuals" }
+    ]
+  },
+  {
+    "id": "savage_gym",
+    "title": "Savage Gym",
+    "eyebrow": "Fitness Brand · Campaign",
+    "categories": ["social", "campaign"],
+    "description": "Fitness and gym promotional campaign featuring motivational visuals and supplement marketing. High-contrast photography with vivid green accent lighting that fuels motivation.",
+    "cover": "assets/projects/savage_1.webp",
+    "link": "",
+    "order": 6,
+    "images": [
+      { "src": "assets/projects/savage_1.webp", "alt": "Savage Gym — campaign 1" },
+      { "src": "assets/projects/savage_2.webp", "alt": "Savage Gym — campaign 2" },
+      { "src": "assets/projects/savage_3.webp", "alt": "Savage Gym — campaign 3" },
+      { "src": "assets/projects/savage_4.webp", "alt": "Savage Gym — campaign 4" },
+      { "src": "assets/projects/savage_5.webp", "alt": "Savage Gym — campaign 5" }
+    ]
+  },
+  {
+    "id": "selected_works",
+    "title": "Selected Works",
+    "eyebrow": "Social Media · Design Collection",
+    "categories": ["social", "campaign"],
+    "description": "A collection of various design projects including social media design for Sekkour Production, Yassir campaigns, and ADMK Travels promotional materials.",
+    "cover": "assets/projects/smd.webp",
+    "link": "",
+    "order": 7,
+    "images": [
+      { "src": "assets/projects/smd.webp", "alt": "Social Media Design — Sekkour Production" },
+      { "src": "assets/projects/yassir_1.webp", "alt": "Yassir campaign — social post" },
+      { "src": "assets/projects/yassir_2.webp", "alt": "Yassir campaign — AIR visual" },
+      { "src": "assets/projects/admkr.webp", "alt": "ADMK Travels — promotional poster" }
+    ]
+  },
+  {
+    "id": "design_works",
+    "title": "Design Works",
+    "eyebrow": "Graphic Design · Branding",
+    "categories": ["branding", "social"],
+    "description": "A collection of graphic design projects including branding, product design, and promotional materials for clients across multiple industries.",
+    "cover": "assets/projects/design_1.webp",
+    "link": "",
+    "order": 8,
+    "images": [
+      { "src": "assets/projects/design_1.webp", "alt": "Design Works — project 1" },
+      { "src": "assets/projects/design_2.webp", "alt": "Design Works — project 2" },
+      { "src": "assets/projects/design_3.webp", "alt": "Design Works — project 3" },
+      { "src": "assets/projects/design_4.webp", "alt": "Design Works — project 4" },
+      { "src": "assets/projects/design_5.webp", "alt": "Design Works — project 5" }
+    ]
+  }
+]

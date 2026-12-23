@@ -1,316 +1,731 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>abdelhakim | Graphic Designer Portfolio</title>
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelhakim — Graphic Designer</title>
+  <meta name="description" content="Abdelhakim Sekkour — Graphic Designer specializing in branding, visual identity, logo design, and social media content. I help brands stand out with creative design solutions." />
+  <meta name="keywords" content="Abdelhakim Sekkour, graphic designer, brand identity, logo design, social media design, visual communication" />
+  <meta property="og:title" content="Abdelhakim — Graphic Designer" />
+  <meta property="og:description" content="Creative graphic designer helping brands stand out with branding, logos, social media content & more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/images/abdelhakim.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#141516" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+
+  <style>
+    /* Icon helper */
+    .icon {
+      font-family: 'Material Symbols Rounded';
+      font-size: 1.25em;
+      line-height: 1;
+      vertical-align: middle;
+      font-weight: 400;
+      font-style: normal;
+      display: inline-block;
+      white-space: nowrap;
+      letter-spacing: normal;
+      text-transform: none;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <a href="#" class="nav-logo">
-      <img src="logo_new.png" alt="Sekkour Prod Logo">
+<!-- Scroll progress bar -->
+<div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════ -->
+<nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+
+    <a class="nav-logo" href="#hero" aria-label="Abdelhakim — Home">
+      <img src="assets/images/logo.png" alt="Abdelhakim Logo" width="36" height="36" />
+      <span>Abdelhakim.</span>
     </a>
-    <div class="nav-links">
-      <a href="#" class="nav-item" title="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
+
+    <div class="nav-links" role="list">
+      <button class="nav-link" data-target="about" role="listitem">About</button>
+      <button class="nav-link" data-target="services" role="listitem">Services</button>
+      <button class="nav-link" data-target="portfolio" role="listitem">Work</button>
+      <button class="nav-link" data-target="contact" role="listitem">Contact</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light/dark theme">
+        <span class="icon" id="themeIcon">light_mode</span>
+      </button>
+      <a href="#contact" class="btn btn-filled hide-mobile"
+         onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Hire Me
       </a>
-      <a href="#portfolio" class="nav-item" title="Portfolio">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-        </svg>
-      </a>
-      <a href="#contact" class="nav-item" title="Contact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
+      <button class="nav-hamburger" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Navigation">
+  <div class="nav-drawer-scrim" id="drawerScrim"></div>
+  <div class="nav-drawer-panel">
+    <button class="nav-drawer-link" data-target="about">About</button>
+    <button class="nav-drawer-link" data-target="services">Services</button>
+    <button class="nav-drawer-link" data-target="portfolio">Work</button>
+    <button class="nav-drawer-link" data-target="contact">Contact</button>
+    <div style="margin-top: auto; padding-top: 32px;">
+      <a href="#contact" class="btn btn-filled" style="width:100%; justify-content:center;"
+         onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'}); closeDrawer();">
+        Hire Me
       </a>
     </div>
-  </nav>
+  </div>
+</div>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="container hero-content">
-      <div class="hero-text">
-        <div class="hero-subtitle fade-in-up" style="animation-delay: 0.2s;">HELLO, I'M</div>
-        <h1 class="fade-in-up" style="animation-delay: 0.4s;">
-          ABDELHAKIM <br><span class="text-gradient">GRAPHIC DESIGNER</span>
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section id="hero" aria-label="Introduction">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-bg-fade"></div>
+    <div class="hero-bg-glow"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Left content -->
+      <div class="hero-left">
+        <div class="hero-available reveal">
+          <span class="avail-dot" aria-hidden="true"></span>
+          Available for new projects
+        </div>
+
+        <h1 class="reveal reveal-d1">
+          <span class="hero-name">ABDELHAKIM</span>
+          <span class="hero-role">Graphic Designer</span>
         </h1>
-        <p class="hero-description fade-in-up" style="animation-delay: 0.6s;">
-          I help brands stand out with creative design solutions. Branding, logos, social
-          content & more. Let's make your vision real!
+
+        <p class="hero-desc reveal reveal-d2">
+          I help brands stand out with creative design solutions.
+          Branding, logos, social content &amp; more.
+          Let's make your vision real!
         </p>
-        <div class="hero-cta fade-in-up" style="animation-delay: 0.8s;">
-          <a href="#portfolio" class="btn btn-primary hero-btn">VIEW MY WORK</a>
+
+        <div class="hero-cta reveal reveal-d3">
+          <button class="btn btn-filled btn-lg"
+            onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+            <span class="icon">grid_view</span>
+            VIEW MY WORK
+          </button>
+          <button class="btn btn-outlined btn-lg"
+            onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            <span class="icon">mail</span>
+            Contact Me
+          </button>
         </div>
-        <div class="hero-socials fade-in-up" style="animation-delay: 1s;">
-          <a href="https://www.facebook.com/7akim.pro/" class="social-btn" title="Facebook"><i
-              class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/abdelhakim.design/" class="social-btn" title="Instagram"><i
-              class="fa-brands fa-instagram"></i></a>
-          <a href="https://www.tiktok.com/@7akim.pro" class="social-btn" title="TikTok"><i
-              class="fa-brands fa-tiktok"></i></a>
-          <a href="https://x.com/sekkour_prod" class="social-btn" title="X / Twitter"><i
-              class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://www.linkedin.com/in/abdelhakim-sekkour-b70768369/" class="social-btn" title="LinkedIn"><i
-              class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://github.com/abdelhakimsekkour-dev" class="social-btn" title="GitHub"><i
-              class="fa-brands fa-github"></i></a>
+
+        <!-- Social links — real from existing site -->
+        <div class="hero-socials reveal reveal-d4" aria-label="Social media links">
+          <a href="https://www.behance.net/abdelhasekkour" data-social="behance" class="social-link" aria-label="Behance" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1-1.16 1.35-.48.348-1.05.6-1.67.767-.61.165-1.252.254-1.91.254H0V4.51h6.938v-.007zM16.94 16.665c.44.428 1.073.643 1.894.643.59 0 1.1-.148 1.53-.447.424-.29.68-.61.78-.94h2.588c-.403 1.28-1.048 2.2-1.9 2.75-.85.56-1.884.83-3.085.83-.837 0-1.584-.13-2.272-.4-.673-.27-1.24-.65-1.72-1.14-.464-.49-.823-1.08-1.077-1.77-.253-.69-.373-1.45-.373-2.27 0-.803.135-1.54.403-2.23.27-.69.644-1.28 1.12-1.78.48-.5 1.05-.89 1.72-1.18.67-.29 1.41-.43 2.22-.43.91 0 1.7.18 2.38.53.68.36 1.23.85 1.66 1.47.42.62.72 1.33.9 2.13.18.8.24 1.65.18 2.55h-7.82c.04.75.34 1.28.872 1.684zm-10.31-.21c.31 0 .61-.03.9-.1.28-.06.54-.17.76-.32.22-.15.4-.36.53-.62.13-.26.2-.59.2-.99 0-.77-.22-1.32-.66-1.65-.44-.33-1.02-.5-1.75-.5H3.3v4.18h3.33zm13.73-5.9c-.38-.42-.93-.64-1.64-.64-.46 0-.85.08-1.16.24-.31.16-.57.36-.76.6-.2.24-.34.5-.42.78-.08.28-.13.54-.15.79h4.88c-.07-.75-.33-1.35-.75-1.77zM6.51 10.6c.57 0 1.04-.14 1.41-.42.37-.28.56-.73.56-1.35 0-.34-.06-.63-.19-.85-.12-.22-.29-.39-.5-.51-.21-.12-.45-.2-.73-.25-.28-.04-.57-.07-.88-.07H3.3v3.45h3.21zm15.22-4.88h-6.11v1.49h6.11V5.72z"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/7akim.pro/" data-social="facebook" class="social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/abdelhakim.design/" data-social="instagram" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@7akim.pro" data-social="tiktok" class="social-link" aria-label="TikTok" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.78a8.18 8.18 0 004.78 1.52V6.86a4.85 4.85 0 01-1.01-.17z"/>
+            </svg>
+          </a>
+          <a href="https://x.com/sekkour_prod" data-social="x" class="social-link" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/abdelhakim-sekkour-b70768369/" data-social="linkedin" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/abdelhakimsekkour-dev" data-social="github" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </a>
         </div>
       </div>
 
-      <div class="hero-image-wrapper fade-in-up" style="animation-delay: 0.6s;">
-        <div class="hero-image">
-          <div class="hero-image-overlay"></div>
-          <img src="web.png" alt="Sekkour Prod" loading="eager">
+      <!-- Right: profile photo -->
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-photo-frame">
+          <div class="hero-photo-bg"></div>
+          <img
+            src="assets/images/abdelhakim.webp"
+            alt="Abdelhakim Sekkour — Graphic Designer"
+            class="hero-photo"
+            width="420"
+            height="520"
+            loading="eager"
+          />
+          <div class="hero-badge-1">
+            <div class="badge">
+              <div class="badge-icon"><span class="icon" style="font-size:.875rem;">palette</span></div>
+              <div>
+                <div class="badge-label">Specialty</div>
+                <div class="badge-value">Brand Identity</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-badge-2">
+            <div class="badge">
+              <div class="badge-icon"><span class="icon" style="font-size:.875rem;">verified</span></div>
+              <div>
+                <div class="badge-label">Status</div>
+                <div class="badge-value">Available</div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+    </div><!-- /hero-inner -->
+
+    <!-- Stats -->
+    <div class="hero-stats reveal reveal-d4">
+      <div>
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-lbl">Projects Done</div>
+      </div>
+      <div class="hero-stat-sep" aria-hidden="true"></div>
+      <div>
+        <div class="hero-stat-num">20+</div>
+        <div class="hero-stat-lbl">Brands Designed</div>
+      </div>
+      <div class="hero-stat-sep" aria-hidden="true"></div>
+      <div>
+        <div class="hero-stat-num">3+</div>
+        <div class="hero-stat-lbl">Years of Experience</div>
+      </div>
+      <div class="hero-stat-sep" aria-hidden="true"></div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-lbl">Client Satisfaction</div>
       </div>
     </div>
-  </header>
 
-  <!-- Services Section -->
-  <section class="section" id="services">
-    <div class="container">
-      <h2 class="text-gradient">Services</h2>
-      <div class="services-grid">
-        <!-- Branding -->
-        <div class="service-card">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-              <path d="M2 2l7.586 7.586"></path>
-              <circle cx="11" cy="11" r="2"></circle>
-            </svg>
-          </div>
-          <h3>Branding & Visual Identity</h3>
-          <p class="text-muted">Creating unique and memorable brand identities that resonate with your audience.</p>
-        </div>
+  </div>
+</section>
 
-        <!-- Logo Design -->
-        <div class="service-card">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </div>
-          <h3>Logo Design</h3>
-          <p class="text-muted">Crafting professional logos that define your business and stand out from the
-            competition.</p>
-        </div>
 
-        <!-- Social Media -->
-        <div class="service-card">
-          <div class="service-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </div>
-          <h3>Social Media Content</h3>
-          <p class="text-muted">Engaging social media graphics and content strategies to grow your online presence.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- ═══════════════════════════════════
+     ABOUT
+═══════════════════════════════════ -->
+<section id="about" aria-label="About Abdelhakim">
+  <div class="container">
+    <div class="about-grid">
 
-  <!-- Portfolio Section -->
-  <section class="section" id="portfolio">
-    <div class="container">
-      <h2 class="text-gradient">Portfolio</h2>
-      <div class="portfolio-grid">
-        <!-- Project 1 -->
-        <div class="project-card" data-project-id="futurex">
-          <img src="futurex_cover.png" alt="FUTUREX Project">
-          <div class="project-overlay">
-            <button class="project-btn">View Project</button>
-          </div>
+      <!-- Photo side -->
+      <div class="about-visual reveal">
+        <div class="about-photo-wrap">
+          <img
+            src="assets/images/abdelhakim.webp"
+            alt="Abdelhakim Sekkour"
+            class="about-photo"
+            loading="lazy"
+            width="560"
+            height="700"
+          />
+          <div class="about-photo-overlay" aria-hidden="true"></div>
         </div>
-        <!-- Project 2 -->
-        <div class="project-card" data-project-id="selected_works">
-          <img src="SMD.png" alt="Selected Works">
-          <div class="project-overlay">
-            <button class="project-btn">View Project</button>
-          </div>
-        </div>
-        <!-- Project 3 -->
-        <div class="project-card" data-project-id="design_works">
-          <img src="design_project_1.jpg" alt="Design Works">
-          <div class="project-overlay">
-            <button class="project-btn">View Project</button>
-          </div>
-        </div>
-        <!-- Project 4 -->
-        <div class="project-card" data-project-id="savage_gym">
-          <img src="savage_gym_1.png" alt="Savage Gym Campaign">
-          <div class="project-overlay">
-            <button class="project-btn">View Project</button>
+        <div class="about-badge-wrap">
+          <div class="badge">
+            <div class="badge-icon" style="background: var(--md-sys-secondary-container); color: var(--md-sys-on-secondary-container);">
+              <span class="icon" style="font-size:.875rem;">brush</span>
+            </div>
+            <div>
+              <div class="badge-label">Creative</div>
+              <div class="badge-value">Graphic Designer</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Contact Section -->
-  <section class="contact-section section" id="contact">
-    <div class="container">
-      <div class="contact-wrapper">
-        <div class="contact-header">
-          <h2 class="text-gradient">Contact Us</h2>
-          <p class="contact-description text-muted">
+      <!-- Text side -->
+      <div>
+        <div class="section-header">
+          <span class="eyebrow reveal">About Me</span>
+          <h2 class="section-title reveal reveal-d1">
+            Hello, I'm Abdelhakim
+          </h2>
+        </div>
+
+        <p class="about-intro reveal reveal-d2">
+          I'm a passionate graphic designer focused on creating meaningful visual experiences
+          that help brands communicate their identity with clarity and impact.
+        </p>
+
+        <p class="about-body reveal reveal-d3">
+          With a strong foundation in visual communication, I specialize in brand identity,
+          logo design, and social media content creation. I believe great design is not just
+          about aesthetics — it's about telling a compelling story that connects brands
+          with their audiences.
+        </p>
+
+        <p class="about-body reveal reveal-d4">
+          Every project begins with understanding your vision, your audience, and your
+          goals. From there, I craft purposeful designs that stand out and endure.
+          Let's make your vision real.
+        </p>
+
+        <div class="about-tags reveal reveal-d4">
+          <span class="chip chip-assist">Brand Identity</span>
+          <span class="chip chip-assist">Logo Design</span>
+          <span class="chip chip-assist">Social Media</span>
+          <span class="chip chip-assist">Visual Communication</span>
+          <span class="chip chip-assist">Graphic Design</span>
+          <span class="chip chip-assist">Photography</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     SERVICES
+═══════════════════════════════════ -->
+<section id="services" aria-label="Services">
+  <div class="container">
+    <div class="services-layout">
+
+      <!-- Sticky intro -->
+      <div class="services-sticky">
+        <div class="section-header" style="margin-bottom: var(--sp-8);">
+          <span class="eyebrow reveal">What I Offer</span>
+          <h2 class="section-title reveal reveal-d1">
+            Services Tailored to Elevate Your Brand
+          </h2>
+          <p class="section-subtitle reveal reveal-d2">
+            From brand conception to finished design — creative solutions
+            that make your business stand out.
+          </p>
+        </div>
+        <div class="reveal reveal-d3">
+          <button class="btn btn-filled btn-lg"
+            onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            <span class="icon">send</span>
+            Start a Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Services list -->
+      <div class="services-list reveal reveal-d1" role="list">
+
+        <div class="service-row" role="listitem">
+          <div class="service-ic" aria-hidden="true">
+            <span class="icon">diamond</span>
+          </div>
+          <div>
+            <div class="service-name">Branding &amp; Visual Identity</div>
+            <div class="service-desc">Creating unique and memorable brand identities that resonate with your audience.</div>
+          </div>
+          <div class="service-arr" aria-hidden="true"><span class="icon">arrow_forward</span></div>
+        </div>
+
+        <div class="service-row" role="listitem">
+          <div class="service-ic" aria-hidden="true">
+            <span class="icon">category</span>
+          </div>
+          <div>
+            <div class="service-name">Logo Design</div>
+            <div class="service-desc">Crafting professional logos that define your business and stand out from the competition.</div>
+          </div>
+          <div class="service-arr" aria-hidden="true"><span class="icon">arrow_forward</span></div>
+        </div>
+
+        <div class="service-row" role="listitem">
+          <div class="service-ic" aria-hidden="true">
+            <span class="icon">share</span>
+          </div>
+          <div>
+            <div class="service-name">Social Media Content</div>
+            <div class="service-desc">Engaging social media graphics and content strategies to grow your online presence.</div>
+          </div>
+          <div class="service-arr" aria-hidden="true"><span class="icon">arrow_forward</span></div>
+        </div>
+
+        <div class="service-row" role="listitem">
+          <div class="service-ic" aria-hidden="true">
+            <span class="icon">brush</span>
+          </div>
+          <div>
+            <div class="service-name">Graphic Design</div>
+            <div class="service-desc">Print materials, marketing collateral, packaging, and editorial design.</div>
+          </div>
+          <div class="service-arr" aria-hidden="true"><span class="icon">arrow_forward</span></div>
+        </div>
+
+        <div class="service-row" role="listitem">
+          <div class="service-ic" aria-hidden="true">
+            <span class="icon">visibility</span>
+          </div>
+          <div>
+            <div class="service-name">Visual Communication</div>
+            <div class="service-desc">Infographics, presentations, and campaign visual design.</div>
+          </div>
+          <div class="service-arr" aria-hidden="true"><span class="icon">arrow_forward</span></div>
+        </div>
+
+        <div class="service-row" role="listitem">
+          <div class="service-ic" aria-hidden="true">
+            <span class="icon">photo_camera</span>
+          </div>
+          <div>
+            <div class="service-name">Art Direction</div>
+            <div class="service-desc">Creative direction for brand campaigns, photo shoots, and visual storytelling.</div>
+          </div>
+          <div class="service-arr" aria-hidden="true"><span class="icon">arrow_forward</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     PORTFOLIO
+═══════════════════════════════════ -->
+<section id="portfolio" aria-label="Portfolio">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow reveal">Selected Work</span>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:var(--sp-5);">
+        <h2 class="section-title reveal reveal-d1">Projects That Define My Craft</h2>
+        <p class="section-subtitle reveal reveal-d2" style="max-width:40ch; margin-top:0;">
+          A curated selection of branding, identity, and social media design projects.
+        </p>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="portfolio-toolbar reveal">
+      <div class="portfolio-filter" id="portfolioFilter" role="tablist" aria-label="Filter projects by category">
+        <button class="chip chip-filter active" role="tab" aria-selected="true" data-filter="all">All Projects</button>
+        <button class="chip chip-filter" role="tab" aria-selected="false" data-filter="branding">Branding</button>
+        <button class="chip chip-filter" role="tab" aria-selected="false" data-filter="social">Social Media</button>
+        <button class="chip chip-filter" role="tab" aria-selected="false" data-filter="uiux">UI/UX</button>
+        <button class="chip chip-filter" role="tab" aria-selected="false" data-filter="campaign">Campaigns</button>
+      </div>
+    </div>
+
+    <!-- Projects grid — rendered dynamically from PortfolioStore -->
+    <div class="portfolio-grid" id="portfolioGrid" aria-live="polite"></div><!-- /portfolio-grid -->
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     CONTACT
+═══════════════════════════════════ -->
+<section id="contact" aria-label="Contact">
+  <div class="contact-bg" aria-hidden="true">
+    <div class="contact-dots"></div>
+  </div>
+
+  <div class="container">
+    <div class="contact-inner">
+
+      <!-- Left: form -->
+      <div>
+        <div class="section-header" style="margin-bottom: var(--sp-10);">
+          <span class="eyebrow reveal">Get In Touch</span>
+          <h2 class="contact-headline reveal reveal-d1">
+            Let's Create Something <em>Great</em> Together.
+          </h2>
+          <p class="contact-body reveal reveal-d2">
             We'd love to hear from you. Fill out the form below and we'll get back to you promptly.
           </p>
         </div>
 
-        <form class="contact-form" id="contact-form" novalidate aria-label="Contact Form">
-          <!-- Full Name -->
+        <form class="contact-form reveal reveal-d2" id="contactForm" novalidate aria-label="Contact Form">
+
           <div class="form-group">
-            <input 
-              type="text" 
-              id="full-name" 
-              name="full-name" 
-              class="form-input" 
-              placeholder=" "
-              required 
+            <label for="fullName" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="full-name"
+              class="form-input"
+              placeholder="Your full name"
+              required
               aria-required="true"
-              aria-label="Full Name"
             />
-            <label for="full-name" class="form-label">Full Name</label>
-            <span class="error-message" aria-live="polite"></span>
+            <span class="form-error" id="nameError" role="alert"></span>
           </div>
 
-          <!-- Email -->
           <div class="form-group">
-            <input 
-              type="email" 
-              id="email" 
-              name="email" 
-              class="form-input" 
-              placeholder=" "
-              required 
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder="your@email.com"
+              required
               aria-required="true"
-              aria-label="Email Address"
-              aria-describedby="email-error"
             />
-            <label for="email" class="form-label">Email</label>
-            <span class="error-message" id="email-error" aria-live="polite"></span>
+            <span class="form-error" id="emailError" role="alert"></span>
           </div>
 
-          <!-- Phone Number (Optional) -->
           <div class="form-group">
-            <input 
-              type="tel" 
-              id="phone" 
-              name="phone" 
-              class="form-input" 
-              placeholder=" "
-              aria-label="Phone Number (Optional)"
-              aria-describedby="phone-hint"
+            <label for="phone" class="form-label">
+              Phone Number
+              <span style="font-weight:400; opacity:0.6; font-size:0.75em;">(Optional)</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="form-input"
+              placeholder="+1 234 567 890"
             />
-            <label for="phone" class="form-label">Phone Number <span class="optional-text">(Optional)</span></label>
-            <span class="error-message" id="phone-error" aria-live="polite"></span>
           </div>
 
-          <!-- Message -->
           <div class="form-group">
-            <textarea 
-              id="message" 
-              name="message" 
-              class="form-input form-textarea" 
-              placeholder=" "
-              rows="6"
-              required 
-              aria-required="true"
-              aria-label="Message"
-              aria-describedby="message-error"
-            ></textarea>
             <label for="message" class="form-label">Message</label>
-            <span class="error-message" id="message-error" aria-live="polite"></span>
+            <textarea
+              id="message"
+              name="message"
+              class="form-input form-textarea"
+              placeholder="Tell me about your project..."
+              rows="5"
+              required
+              aria-required="true"
+            ></textarea>
+            <span class="form-error" id="messageError" role="alert"></span>
           </div>
 
-          <!-- Submit Button -->
-          <button type="submit" class="btn btn-primary submit-btn" aria-label="Submit Contact Form">
+          <button type="submit" class="btn btn-filled btn-lg form-submit" id="submitBtn">
+            <span class="icon">send</span>
             <span>Send Message</span>
-            <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 10h10M10 5l5 5-5 5"/>
-            </svg>
           </button>
 
-          <!-- Success/Error Messages -->
-          <div class="form-message" id="form-message" role="alert" aria-live="assertive"></div>
+          <div class="form-status" id="formStatus" role="alert" aria-live="assertive"></div>
+
         </form>
       </div>
-    </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-socials">
-        <a href="https://www.facebook.com/7akim.pro/" class="social-btn" title="Facebook"><i
-            class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/abdelhakim.design/" class="social-btn" title="Instagram"><i
-            class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.tiktok.com/@7akim.pro" class="social-btn" title="TikTok"><i
-            class="fa-brands fa-tiktok"></i></a>
-        <a href="https://x.com/sekkour_prod" class="social-btn" title="X / Twitter"><i
-            class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://www.linkedin.com/in/abdelhakim-sekkour-b70768369/" class="social-btn" title="LinkedIn"><i
-            class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://github.com/abdelhakimsekkour-dev" class="social-btn" title="GitHub"><i
-            class="fa-brands fa-github"></i></a>
-      </div>
-      <p class="text-muted">&copy; 2026 abdelhakim. All rights reserved.</p>
-    </div>
-  </footer>
+      <!-- Right: info + social -->
+      <div class="contact-info">
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="lightbox">
-    <span class="lightbox-close">&times;</span>
-    <div class="lightbox-content">
-      <div class="flex-center">
-        <button class="prev-slide btn"
-          style="position:absolute; left:-60px; color:black; font-size:2rem;">&#10094;</button>
-        <img id="lightbox-image" class="lightbox-img" src="" alt="Project Image">
-        <button class="next-slide btn"
-          style="position:absolute; right:-60px; color:black; font-size:2rem;">&#10095;</button>
-      </div>
-      <div class="text-center" style="margin-top: 20px;">
-        <h3 id="modal-title">Project Title</h3>
-        <p id="modal-desc" class="text-muted">Project description goes here.</p>
+        <div class="contact-cta-card reveal">
+          <div class="contact-cta-title">
+            Ready to bring your vision to life?
+          </div>
+          <div class="contact-cta-sub">
+            Share your project details and let's discuss how I can create
+            something exceptional for your brand.
+          </div>
+          <a href="mailto:abdelhakim@example.com" class="btn" style="
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1.5px solid rgba(255,255,255,0.3);
+            width:100%;
+            justify-content:center;
+          ">
+            <span class="icon">mail</span>
+            Send an Email
+          </a>
+        </div>
+
+        <div class="contact-card reveal reveal-d1">
+          <div class="contact-card-title">Follow My Work</div>
+          <div class="contact-card-body">
+            Stay updated with my latest projects and design insights on social media.
+          </div>
+          <div class="contact-socials">
+            <a href="https://www.instagram.com/abdelhakim.design/" data-social="instagram" class="contact-social" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+              Instagram
+            </a>
+            <a href="https://www.behance.net/abdelhasekkour" data-social="behance" class="contact-social" target="_blank" rel="noopener noreferrer" aria-label="Behance">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1-1.16 1.35-.48.348-1.05.6-1.67.767-.61.165-1.252.254-1.91.254H0V4.51h6.938v-.007zM16.94 16.665c.44.428 1.073.643 1.894.643.59 0 1.1-.148 1.53-.447.424-.29.68-.61.78-.94h2.588c-.403 1.28-1.048 2.2-1.9 2.75-.85.56-1.884.83-3.085.83-.837 0-1.584-.13-2.272-.4-.673-.27-1.24-.65-1.72-1.14-.464-.49-.823-1.08-1.077-1.77-.253-.69-.373-1.45-.373-2.27 0-.803.135-1.54.403-2.23.27-.69.644-1.28 1.12-1.78.48-.5 1.05-.89 1.72-1.18.67-.29 1.41-.43 2.22-.43.91 0 1.7.18 2.38.53.68.36 1.23.85 1.66 1.47.42.62.72 1.33.9 2.13.18.8.24 1.65.18 2.55h-7.82c.04.75.34 1.28.872 1.684zm-10.31-.21c.31 0 .61-.03.9-.1.28-.06.54-.17.76-.32.22-.15.4-.36.53-.62.13-.26.2-.59.2-.99 0-.77-.22-1.32-.66-1.65-.44-.33-1.02-.5-1.75-.5H3.3v4.18h3.33zm13.73-5.9c-.38-.42-.93-.64-1.64-.64-.46 0-.85.08-1.16.24-.31.16-.57.36-.76.6-.2.24-.34.5-.42.78-.08.28-.13.54-.15.79h4.88c-.07-.75-.33-1.35-.75-1.77zM6.51 10.6c.57 0 1.04-.14 1.41-.42.37-.28.56-.73.56-1.35 0-.34-.06-.63-.19-.85-.12-.22-.29-.39-.5-.51-.21-.12-.45-.2-.73-.25-.28-.04-.57-.07-.88-.07H3.3v3.45h3.21zm15.22-4.88h-6.11v1.49h6.11V5.72z"/>
+              </svg>
+              Behance
+            </a>
+            <a href="https://www.linkedin.com/in/abdelhakim-sekkour-b70768369/" data-social="linkedin" class="contact-social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
+</section>
 
-  <script src="script.js"></script>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="" aria-hidden="true" width="28" height="28" />
+        <span>Abdelhakim.</span>
+      </div>
+      <p class="footer-copy">© 2026 Abdelhakim Sekkour. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://www.behance.net/abdelhasekkour" data-social="behance" class="footer-link" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="https://www.instagram.com/abdelhakim.design/" data-social="instagram" class="footer-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/7akim.pro/" data-social="facebook" class="footer-link" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="admin.html" class="footer-link" title="Portfolio Admin Dashboard">Admin</a>
+        <button class="footer-link"
+          onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})"
+          style="border:none;background:none;cursor:pointer;">
+          Back to top ↑
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════
+     PROJECT LIGHTBOX
+═══════════════════════════════════ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lightbox-scrim" id="lbScrim"></div>
+
+  <div class="lightbox-panel" id="lbPanel">
+    <!-- Main Image Stage -->
+    <div class="lightbox-stage">
+      <!-- Floating Top Controls -->
+      <div class="lightbox-stage-bar">
+        <div class="lightbox-stage-pills">
+          <span class="lightbox-pill" id="lbCounter" hidden>1 / 1</span>
+          <span class="lightbox-pill lightbox-dims" id="lbDims" hidden></span>
+        </div>
+
+        <div class="lightbox-stage-actions">
+          <button type="button" class="lightbox-tool-btn" id="lbZoomBtn" aria-label="Toggle zoom" title="Zoom In / Out">
+            <span class="icon" id="lbZoomIcon">zoom_in</span>
+            <span class="lightbox-tool-label" id="lbZoomLabel">Zoom</span>
+          </button>
+          <button type="button" class="lightbox-tool-btn" id="lbInfoBtn" aria-label="Toggle project details" aria-expanded="true" title="Show / Hide Details">
+            <span class="icon">dock_to_right</span>
+            <span class="lightbox-tool-label">Details</span>
+          </button>
+          <button type="button" class="lightbox-close" id="lbClose" aria-label="Close">
+            <span class="icon">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable / Zoomable Image Viewport -->
+      <div class="lightbox-viewer" id="lbViewer">
+        <img src="" alt="" class="lightbox-img" id="lbImg" />
+      </div>
+
+      <!-- Prev / Next Image Arrows -->
+      <button type="button" class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Previous image">
+        <span class="icon">chevron_left</span>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lbNext" aria-label="Next image">
+        <span class="icon">chevron_right</span>
+      </button>
+
+      <!-- Compact floating caption shown when sidebar is collapsed -->
+      <div class="lightbox-mini-caption" id="lbMiniCaption">
+        <span id="lbMiniTitle" dir="auto"></span>
+        <span class="lightbox-mini-sep">·</span>
+        <span id="lbMiniCat" dir="auto"></span>
+      </div>
+    </div>
+
+    <!-- Collapsible Side / Bottom Details Panel -->
+    <aside class="lightbox-sidebar" id="lbSidebar" aria-label="Project details">
+      <div class="lightbox-sidebar-scroll">
+        <div class="lightbox-eyebrow" id="lbEyebrow" dir="auto"></div>
+        <h3 class="lightbox-title" id="lbTitle" dir="auto"></h3>
+
+        <div class="lightbox-cats" id="lbCats"></div>
+
+        <p class="lightbox-desc" id="lbDesc" dir="auto"></p>
+
+        <a href="#" class="btn btn-filled lightbox-ext-link" id="lbLink" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="icon">open_in_new</span>
+          <span>Open Project Link</span>
+        </a>
+
+        <div class="lightbox-thumbs-wrap" id="lbThumbsWrap" hidden>
+          <div class="lightbox-thumbs-label">Project Gallery</div>
+          <div class="lightbox-thumbs" id="lbThumbs" role="list" aria-label="Project images"></div>
+        </div>
+      </div>
+
+      <div class="lightbox-project-nav">
+        <button type="button" class="btn btn-outlined" id="lbPrevProj" aria-label="Previous project">
+          <span class="icon">arrow_back</span>
+          <span>Prev Work</span>
+        </button>
+        <button type="button" class="btn btn-outlined" id="lbNextProj" aria-label="Next project">
+          <span>Next Work</span>
+          <span class="icon">arrow_forward</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+
+<script src="js/portfolio-store.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
-
 </html>

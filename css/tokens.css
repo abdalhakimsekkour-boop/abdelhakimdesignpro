@@ -1,0 +1,176 @@
+/* ============================================================
+   MATERIAL DESIGN 3 — SEMANTIC TOKENS
+   Brand: Abdelhakim | Graphic Designer
+   Primary: #3D3F40 (charcoal neutral)
+   ============================================================ */
+
+:root {
+  /* ── MD3 Reference Palette ── */
+  --md-ref-neutral-0:   #000000;
+  --md-ref-neutral-5:   #0d0f10;
+  --md-ref-neutral-10:  #1a1c1d;
+  --md-ref-neutral-12:  #1e2021;
+  --md-ref-neutral-15:  #242627;
+  --md-ref-neutral-17:  #272a2b;
+  --md-ref-neutral-20:  #2d2f30;
+  --md-ref-neutral-22:  #313334;
+  --md-ref-neutral-24:  #353739;
+  --md-ref-neutral-25:  #383a3b;
+  --md-ref-neutral-30:  #3d3f40;   /* BRAND PRIMARY */
+  --md-ref-neutral-35:  #48494b;
+  --md-ref-neutral-40:  #565758;
+  --md-ref-neutral-50:  #6e7071;
+  --md-ref-neutral-60:  #888a8b;
+  --md-ref-neutral-70:  #a3a4a5;
+  --md-ref-neutral-80:  #bebebf;
+  --md-ref-neutral-87:  #d0d0d1;
+  --md-ref-neutral-90:  #d9d9da;
+  --md-ref-neutral-92:  #dcdcdd;
+  --md-ref-neutral-94:  #e2e2e3;
+  --md-ref-neutral-95:  #e5e5e6;
+  --md-ref-neutral-96:  #e8e8e9;
+  --md-ref-neutral-98:  #f0f0f1;
+  --md-ref-neutral-99:  #f5f5f6;
+  --md-ref-neutral-100: #ffffff;
+
+  /* ── DARK SCHEME (default — matches existing site aesthetic) ── */
+  --md-sys-primary:              #c8c8c9;
+  --md-sys-on-primary:           #2d2f30;
+  --md-sys-primary-container:    #3d3f40;
+  --md-sys-on-primary-container: #e5e5e6;
+
+  --md-sys-secondary:              #bebebf;
+  --md-sys-on-secondary:           #2d2f30;
+  --md-sys-secondary-container:    #48494b;
+  --md-sys-on-secondary-container: #d9d9da;
+
+  --md-sys-surface:                #1a1c1d;
+  --md-sys-surface-dim:            #1a1c1d;
+  --md-sys-surface-bright:         #353739;
+  --md-sys-surface-container-low:  #1e2021;
+  --md-sys-surface-container:      #222425;
+  --md-sys-surface-container-high: #2d2f30;
+  --md-sys-surface-container-highest: #383a3b;
+
+  --md-sys-on-surface:         #e5e5e6;
+  --md-sys-on-surface-variant: #a3a4a5;
+  --md-sys-outline:            #565758;
+  --md-sys-outline-variant:    #3d3f40;
+
+  --md-sys-background:    #141516;
+  --md-sys-on-background: #e5e5e6;
+
+  --md-sys-inverse-surface:    #e5e5e6;
+  --md-sys-inverse-on-surface: #2d2f30;
+  --md-sys-inverse-primary:    #3d3f40;
+
+  /* ── LIGHT SCHEME ── */
+  --md-light-primary:              #3d3f40;
+  --md-light-on-primary:           #ffffff;
+  --md-light-primary-container:    #d9d9da;
+  --md-light-on-primary-container: #1a1c1d;
+  --md-light-surface:              #f5f5f6;
+  --md-light-surface-container:    #e8e8e9;
+  --md-light-surface-container-high: #dcdcdd;
+  --md-light-on-surface:           #1a1c1d;
+  --md-light-on-surface-variant:   #565758;
+  --md-light-outline:              #888a8b;
+  --md-light-outline-variant:      #c8c8c9;
+  --md-light-background:           #fafafa;
+  --md-light-on-background:        #1a1c1d;
+
+  /* ── MD3 Type Scale ── */
+  --font-display: 'DM Serif Display', 'Cairo', Georgia, serif;
+  --font-sans: 'Inter', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --type-display-lg-size:    clamp(3.5rem, 8vw, 7rem);
+  --type-display-lg-lh:      1.0;
+  --type-display-lg-ls:      -0.03em;
+
+  --type-display-md-size:    clamp(2.5rem, 5vw, 4.5rem);
+  --type-display-md-lh:      1.08;
+  --type-display-md-ls:      -0.025em;
+
+  --type-headline-lg-size:   clamp(1.75rem, 3vw, 2.5rem);
+  --type-headline-lg-lh:     1.2;
+  --type-headline-lg-ls:     -0.015em;
+
+  --type-headline-md-size:   clamp(1.375rem, 2.5vw, 2rem);
+  --type-headline-md-lh:     1.25;
+
+  --type-title-lg-size:      1.375rem;
+  --type-title-lg-weight:    500;
+
+  --type-title-md-size:      1rem;
+  --type-title-md-weight:    500;
+  --type-title-md-ls:        0.009em;
+
+  --type-body-lg-size:       1rem;
+  --type-body-lg-lh:         1.65;
+
+  --type-body-md-size:       0.875rem;
+  --type-body-md-lh:         1.6;
+
+  --type-label-lg-size:      0.875rem;
+  --type-label-lg-weight:    500;
+  --type-label-lg-ls:        0.006em;
+
+  --type-label-md-size:      0.75rem;
+  --type-label-md-weight:    500;
+  --type-label-md-ls:        0.05em;
+
+  /* ── MD3 Shape ── */
+  --shape-xs:   4px;
+  --shape-sm:   8px;
+  --shape-md:   12px;
+  --shape-lg:   16px;
+  --shape-xl:   28px;
+  --shape-full: 9999px;
+
+  /* ── MD3 Motion ── */
+  --ease-std:   cubic-bezier(0.2, 0, 0, 1);
+  --ease-decel: cubic-bezier(0, 0, 0, 1);
+  --ease-accel: cubic-bezier(0.3, 0, 1, 1);
+
+  --dur-s1: 50ms;  --dur-s2: 100ms; --dur-s3: 150ms; --dur-s4: 200ms;
+  --dur-m1: 250ms; --dur-m2: 300ms; --dur-m3: 350ms; --dur-m4: 400ms;
+  --dur-l1: 450ms; --dur-l2: 500ms; --dur-l3: 550ms; --dur-l4: 600ms;
+
+  /* ── MD3 Elevation ── */
+  --elev-1: 0 1px 2px rgba(0,0,0,.35), 0 1px 3px 1px rgba(0,0,0,.2);
+  --elev-2: 0 1px 2px rgba(0,0,0,.4),  0 2px 6px 2px rgba(0,0,0,.25);
+  --elev-3: 0 4px 8px 3px rgba(0,0,0,.3), 0 1px 3px rgba(0,0,0,.35);
+
+  /* ── Spacing (4px grid) ── */
+  --sp-1: 4px;  --sp-2: 8px;   --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px;  --sp-8: 32px; --sp-10: 40px;
+  --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px; --sp-32: 128px;
+}
+
+/* ── Light Theme Override ── */
+[data-theme="light"] {
+  --md-sys-primary:              var(--md-light-primary);
+  --md-sys-on-primary:           var(--md-light-on-primary);
+  --md-sys-primary-container:    var(--md-light-primary-container);
+  --md-sys-on-primary-container: var(--md-light-on-primary-container);
+  --md-sys-surface:              var(--md-light-surface);
+  --md-sys-surface-dim:          #e2e2e3;
+  --md-sys-surface-bright:       #ffffff;
+  --md-sys-surface-container-low:  #efefef;
+  --md-sys-surface-container:      var(--md-light-surface-container);
+  --md-sys-surface-container-high: var(--md-light-surface-container-high);
+  --md-sys-surface-container-highest: #d5d5d6;
+  --md-sys-on-surface:         var(--md-light-on-surface);
+  --md-sys-on-surface-variant: var(--md-light-on-surface-variant);
+  --md-sys-outline:            var(--md-light-outline);
+  --md-sys-outline-variant:    var(--md-light-outline-variant);
+  --md-sys-background:         var(--md-light-background);
+  --md-sys-on-background:      var(--md-light-on-background);
+  --md-sys-secondary:          #565758;
+  --md-sys-on-secondary:       #ffffff;
+  --md-sys-secondary-container:#d9d9da;
+  --md-sys-on-secondary-container: #1a1c1d;
+  --md-sys-inverse-surface:    #2d2f30;
+  --md-sys-inverse-on-surface: #e5e5e6;
+  --md-sys-inverse-primary:    #c8c8c9;
+}
