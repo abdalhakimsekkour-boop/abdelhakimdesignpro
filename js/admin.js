@@ -51,7 +51,8 @@ const AdminTheme = (() => {
 const AdminAuth = (() => {
   const PASS_HASH_KEY = 'abdelhakim_admin_pass_hash_v1';
   const SESSION_KEY   = 'abdelhakim_admin_authed';
-  const DEFAULT_PASS  = 'admin2026';
+  // SHA-256 of the default admin password (the plain password is not stored in the code)
+  const DEFAULT_HASH  = 'a93a417a4c23cbea0d9ef7985cd2d3c8f1b05323bd71f8c28af21a0904188cec';
 
   // Fallback hash for file:// or non-HTTPS contexts where crypto.subtle may be unavailable
   const fallbackHash = (str) => {
@@ -80,7 +81,7 @@ const AdminAuth = (() => {
       const saved = localStorage.getItem(PASS_HASH_KEY);
       if (saved) return saved;
     } catch (_) {}
-    return hashPassword(DEFAULT_PASS);
+    return DEFAULT_HASH;
   };
 
   const hasCustomPassword = () => {
@@ -748,8 +749,6 @@ const AdminApp = (() => {
   };
 
   const init = () => {
-    const hint = document.getElementById('defaultPassHint');
-    if (hint && AdminAuth.hasCustomPassword()) hint.hidden = true;
 
     const passInput  = document.getElementById('loginPassword');
     const togglePass = document.getElementById('toggleLoginPass');
